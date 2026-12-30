@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="six_dof_robot">
+
+  <!-- Pull in the macro definition from this package's share directory. -->
+  <xacro:include filename="$(find six_dof_robot_support)/urdf/robot_macro.xacro"/>
+
+  <!-- Allow the prefix to be overridden from the command line or a launch file:
+       xacro six_dof_robot.urdf.xacro prefix:=left_ -->
+  <xacro:arg name="prefix" default=""/>
+
+  <!-- Instantiate the arm. This is what actually emits the links and joints. -->
+  <xacro:six_dof_robot prefix="$(arg prefix)"/>
+
+</robot>
